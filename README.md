@@ -1,5 +1,5 @@
 
-<img width="248" height="406" alt="iut_logo" src="https://github.com/user-attachments/assets/01531aa5-bdfb-49a7-a5cf-b135835c33f4" /><br> </br>
+<img width="248" height="406" alt="iut_logo"  src="https://github.com/user-attachments/assets/01531aa5-bdfb-49a7-a5cf-b135835c33f4" class = "center"/><br> </br>
 
 # PaniTech – Smart Water Level and Quality Monitoring System
 
