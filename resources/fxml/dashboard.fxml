@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="application.controllers.DashboardController"
+            fitToWidth="true" fitToHeight="true">
+
+    <content>
+        <VBox spacing="20" alignment="TOP_CENTER">
+
+            <!-- Top Bar -->
+            <HBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 10;">
+                <!-- Top Left: MenuBar -->
+                <HBox fx:id="topLeftContainer" alignment="TOP_LEFT" spacing="10">
+                    <MenuBar>
+                        <Menu text="File">
+                            <MenuItem fx:id="newFileItem" text="export last hour data"/>
+                            <MenuItem fx:id="openFileItem" text="export last 24 hours data"/>
+                            <MenuItem fx:id="saveFileItem" text="export last week data"/>
+                            <MenuItem fx:id="exitItem" text="Exit"/>
+                        </Menu>
+                        <Menu text="Edit">
+                            <MenuItem fx:id="undoItem" text="Undo"/>
+                            <MenuItem fx:id="redoItem" text="Redo"/>
+                            <MenuItem fx:id="preferencesItem" text="Preferences"/>
+                        </Menu>
+                    </MenuBar>
+                    <ToggleButton fx:id="darkLightToggle" text="Dark/Light Mode"/>
+                </HBox>
+
+                <!-- Spacer -->
+                <HBox HBox.hgrow="ALWAYS"/>
+
+                <!-- Top Right -->
+                <HBox fx:id="topRightContainer" alignment="TOP_RIGHT" spacing="10">
+                    <ToggleButton fx:id="toggleSimulated" text="Simulated"/>
+                </HBox>
+            </HBox>
+
+            <!-- Metrics cards -->
+            <VBox spacing="10" alignment="CENTER">
+                <HBox spacing="10" alignment="CENTER">
+                    <VBox fx:id="levelCard" prefWidth="400" alignment="CENTER">
+                        <Label text="Water Level (cm)" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="levelLabel" text="0.0" style="-fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <VBox fx:id="phCard" prefWidth="400" alignment="CENTER">
+                        <Label text="pH" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="phLabel" text="0.0" style="-fx-font-size: 16px;"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER">
+                    <VBox fx:id="turbidityCard" prefWidth="400" alignment="CENTER">
+                        <Label text="Turbidity (NTU)" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="turbidityLabel" text="0.0" style="-fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <VBox fx:id="tempCard" prefWidth="400" alignment="CENTER">
+                        <Label text="Temperature (°C)" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="tempLabel" text="0.0" style="-fx-font-size: 16px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- New Line: Conclusions -->
+                <HBox spacing="10" alignment="CENTER">
+                    <VBox fx:id="qualityConclusionCard" prefWidth="400" alignment="CENTER">
+                        <Label text="Water Quality Conclusion" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="qualityConclusionLabel" text="Good" style="-fx-font-size: 16px;"/>
+                    </VBox>
+
+                    <VBox fx:id="levelConclusionCard" prefWidth="400" alignment="CENTER">
+                        <Label text="Level Conclusion" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="levelConclusionLabel" text="Full" style="-fx-font-size: 16px;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Water Quality Chart -->
+            <VBox alignment="CENTER">
+                <LineChart fx:id="waterLevelChart" title="Water Quality"
+                           createSymbols="false" prefHeight="400" prefWidth="700">
+                    <xAxis>
+                        <NumberAxis fx:id="xAxis" label="Time"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="yAxis" label="Water Quality (0-100)" lowerBound="0" upperBound="100"/>
+                    </yAxis>
+                </LineChart>
+                <Button text="More Details" fx:id="moreDetailsButton" prefWidth="150"/>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>
